@@ -3,177 +3,86 @@
 Dataset original: (9743, 16)
 Período de treinamento: 2015 a 2025
 Período de teste: 2026
+Variável resposta: bilheteria_usd
 
-X treino: (2208, 73)
+X treino: (2208, 27)
 Y treino: (2208,)
-X teste: (197, 73)
+X teste: (197, 27)
 Y teste: (197,)
 
 ===== INFORMAÇÕES DO TREINAMENTO =====
 
 <class 'pandas.DataFrame'>
 Index: 2208 entries, 7335 to 9542
-Data columns (total 73 columns):
+Data columns (total 27 columns):
  #   Column                    Non-Null Count  Dtype  
 ---  ------                    --------------  -----  
  0   ano                       2208 non-null   int64  
  1   orcamento_usd             2208 non-null   float64
  2   duracao_min               2208 non-null   float64
- 3   mes_sen                   2208 non-null   float64
- 4   mes_cos                   2208 non-null   float64
- 5   genero_Animação           2208 non-null   int64  
- 6   genero_Aventura           2208 non-null   int64  
- 7   genero_Ação               2208 non-null   int64  
- 8   genero_Cinema TV          2208 non-null   int64  
- 9   genero_Comédia            2208 non-null   int64  
- 10  genero_Crime              2208 non-null   int64  
- 11  genero_Documentário       2208 non-null   int64  
- 12  genero_Drama              2208 non-null   int64  
- 13  genero_Família            2208 non-null   int64  
- 14  genero_Fantasia           2208 non-null   int64  
- 15  genero_Faroeste           2208 non-null   int64  
- 16  genero_Ficção científica  2208 non-null   int64  
- 17  genero_Guerra             2208 non-null   int64  
- 18  genero_História           2208 non-null   int64  
- 19  genero_Mistério           2208 non-null   int64  
- 20  genero_Música             2208 non-null   int64  
- 21  genero_Romance            2208 non-null   int64  
- 22  genero_Terror             2208 non-null   int64  
- 23  genero_Thriller           2208 non-null   int64  
- 24  pais_AE                   2208 non-null   int64  
- 25  pais_AR                   2208 non-null   int64  
- 26  pais_AU                   2208 non-null   int64  
- 27  pais_BE                   2208 non-null   int64  
- 28  pais_BG                   2208 non-null   int64  
- 29  pais_BR                   2208 non-null   int64  
- 30  pais_BS                   2208 non-null   int64  
- 31  pais_CA                   2208 non-null   int64  
- 32  pais_CH                   2208 non-null   int64  
- 33  pais_CL                   2208 non-null   int64  
- 34  pais_CN                   2208 non-null   int64  
- 35  pais_CY                   2208 non-null   int64  
- 36  pais_CZ                   2208 non-null   int64  
- 37  pais_DE                   2208 non-null   int64  
- 38  pais_DK                   2208 non-null   int64  
- 39  pais_ES                   2208 non-null   int64  
- 40  pais_FI                   2208 non-null   int64  
- 41  pais_FR                   2208 non-null   int64  
- 42  pais_GB                   2208 non-null   int64  
- 43  pais_GR                   2208 non-null   int64  
- 44  pais_HK                   2208 non-null   int64  
- 45  pais_HU                   2208 non-null   int64  
- 46  pais_ID                   2208 non-null   int64  
- 47  pais_IE                   2208 non-null   int64  
- 48  pais_IN                   2208 non-null   int64  
- 49  pais_IR                   2208 non-null   int64  
- 50  pais_IS                   2208 non-null   int64  
- 51  pais_IT                   2208 non-null   int64  
- 52  pais_JP                   2208 non-null   int64  
- 53  pais_KH                   2208 non-null   int64  
- 54  pais_KR                   2208 non-null   int64  
- 55  pais_MA                   2208 non-null   int64  
- 56  pais_MW                   2208 non-null   int64  
- 57  pais_MX                   2208 non-null   int64  
- 58  pais_NL                   2208 non-null   int64  
- 59  pais_NO                   2208 non-null   int64  
- 60  pais_NZ                   2208 non-null   int64  
- 61  pais_PH                   2208 non-null   int64  
- 62  pais_PL                   2208 non-null   int64  
- 63  pais_PR                   2208 non-null   int64  
- 64  pais_RS                   2208 non-null   int64  
- 65  pais_RU                   2208 non-null   int64  
- 66  pais_SE                   2208 non-null   int64  
- 67  pais_TH                   2208 non-null   int64  
- 68  pais_TR                   2208 non-null   int64  
- 69  pais_TW                   2208 non-null   int64  
- 70  pais_UA                   2208 non-null   int64  
- 71  pais_US                   2208 non-null   int64  
- 72  pais_ZA                   2208 non-null   int64  
-dtypes: float64(4), int64(69)
-memory usage: 1.2 MB
+ 3   pop_pais                  2208 non-null   float64
+ 4   mes_sen                   2208 non-null   float64
+ 5   mes_cos                   2208 non-null   float64
+ 6   elenco                    2208 non-null   float64
+ 7   direcao                   2208 non-null   float64
+ 8   genero_Animação           2208 non-null   int64  
+ 9   genero_Aventura           2208 non-null   int64  
+ 10  genero_Ação               2208 non-null   int64  
+ 11  genero_Cinema TV          2208 non-null   int64  
+ 12  genero_Comédia            2208 non-null   int64  
+ 13  genero_Crime              2208 non-null   int64  
+ 14  genero_Documentário       2208 non-null   int64  
+ 15  genero_Drama              2208 non-null   int64  
+ 16  genero_Família            2208 non-null   int64  
+ 17  genero_Fantasia           2208 non-null   int64  
+ 18  genero_Faroeste           2208 non-null   int64  
+ 19  genero_Ficção científica  2208 non-null   int64  
+ 20  genero_Guerra             2208 non-null   int64  
+ 21  genero_História           2208 non-null   int64  
+ 22  genero_Mistério           2208 non-null   int64  
+ 23  genero_Música             2208 non-null   int64  
+ 24  genero_Romance            2208 non-null   int64  
+ 25  genero_Terror             2208 non-null   int64  
+ 26  genero_Thriller           2208 non-null   int64  
+dtypes: float64(7), int64(20)
+memory usage: 483.0 KB
 
 ===== INFORMAÇÕES DO TESTE =====
 
 <class 'pandas.DataFrame'>
 Index: 197 entries, 9543 to 9742
-Data columns (total 73 columns):
+Data columns (total 27 columns):
  #   Column                    Non-Null Count  Dtype  
 ---  ------                    --------------  -----  
  0   ano                       197 non-null    int64  
  1   orcamento_usd             197 non-null    float64
  2   duracao_min               197 non-null    float64
- 3   mes_sen                   197 non-null    float64
- 4   mes_cos                   197 non-null    float64
- 5   genero_Animação           197 non-null    int64  
- 6   genero_Aventura           197 non-null    int64  
- 7   genero_Ação               197 non-null    int64  
- 8   genero_Cinema TV          197 non-null    int64  
- 9   genero_Comédia            197 non-null    int64  
- 10  genero_Crime              197 non-null    int64  
- 11  genero_Documentário       197 non-null    int64  
- 12  genero_Drama              197 non-null    int64  
- 13  genero_Família            197 non-null    int64  
- 14  genero_Fantasia           197 non-null    int64  
- 15  genero_Faroeste           197 non-null    int64  
- 16  genero_Ficção científica  197 non-null    int64  
- 17  genero_Guerra             197 non-null    int64  
- 18  genero_História           197 non-null    int64  
- 19  genero_Mistério           197 non-null    int64  
- 20  genero_Música             197 non-null    int64  
- 21  genero_Romance            197 non-null    int64  
- 22  genero_Terror             197 non-null    int64  
- 23  genero_Thriller           197 non-null    int64  
- 24  pais_AE                   197 non-null    int64  
- 25  pais_AR                   197 non-null    int64  
- 26  pais_AU                   197 non-null    int64  
- 27  pais_BE                   197 non-null    int64  
- 28  pais_BG                   197 non-null    int64  
- 29  pais_BR                   197 non-null    int64  
- 30  pais_BS                   197 non-null    int64  
- 31  pais_CA                   197 non-null    int64  
- 32  pais_CH                   197 non-null    int64  
- 33  pais_CL                   197 non-null    int64  
- 34  pais_CN                   197 non-null    int64  
- 35  pais_CY                   197 non-null    int64  
- 36  pais_CZ                   197 non-null    int64  
- 37  pais_DE                   197 non-null    int64  
- 38  pais_DK                   197 non-null    int64  
- 39  pais_ES                   197 non-null    int64  
- 40  pais_FI                   197 non-null    int64  
- 41  pais_FR                   197 non-null    int64  
- 42  pais_GB                   197 non-null    int64  
- 43  pais_GR                   197 non-null    int64  
- 44  pais_HK                   197 non-null    int64  
- 45  pais_HU                   197 non-null    int64  
- 46  pais_ID                   197 non-null    int64  
- 47  pais_IE                   197 non-null    int64  
- 48  pais_IN                   197 non-null    int64  
- 49  pais_IR                   197 non-null    int64  
- 50  pais_IS                   197 non-null    int64  
- 51  pais_IT                   197 non-null    int64  
- 52  pais_JP                   197 non-null    int64  
- 53  pais_KH                   197 non-null    int64  
- 54  pais_KR                   197 non-null    int64  
- 55  pais_MA                   197 non-null    int64  
- 56  pais_MW                   197 non-null    int64  
- 57  pais_MX                   197 non-null    int64  
- 58  pais_NL                   197 non-null    int64  
- 59  pais_NO                   197 non-null    int64  
- 60  pais_NZ                   197 non-null    int64  
- 61  pais_PH                   197 non-null    int64  
- 62  pais_PL                   197 non-null    int64  
- 63  pais_PR                   197 non-null    int64  
- 64  pais_RS                   197 non-null    int64  
- 65  pais_RU                   197 non-null    int64  
- 66  pais_SE                   197 non-null    int64  
- 67  pais_TH                   197 non-null    int64  
- 68  pais_TR                   197 non-null    int64  
- 69  pais_TW                   197 non-null    int64  
- 70  pais_UA                   197 non-null    int64  
- 71  pais_US                   197 non-null    int64  
- 72  pais_ZA                   197 non-null    int64  
-dtypes: float64(4), int64(69)
-memory usage: 113.9 KB
+ 3   pop_pais                  197 non-null    float64
+ 4   mes_sen                   197 non-null    float64
+ 5   mes_cos                   197 non-null    float64
+ 6   elenco                    197 non-null    float64
+ 7   direcao                   197 non-null    float64
+ 8   genero_Animação           197 non-null    int64  
+ 9   genero_Aventura           197 non-null    int64  
+ 10  genero_Ação               197 non-null    int64  
+ 11  genero_Cinema TV          197 non-null    int64  
+ 12  genero_Comédia            197 non-null    int64  
+ 13  genero_Crime              197 non-null    int64  
+ 14  genero_Documentário       197 non-null    int64  
+ 15  genero_Drama              197 non-null    int64  
+ 16  genero_Família            197 non-null    int64  
+ 17  genero_Fantasia           197 non-null    int64  
+ 18  genero_Faroeste           197 non-null    int64  
+ 19  genero_Ficção científica  197 non-null    int64  
+ 20  genero_Guerra             197 non-null    int64  
+ 21  genero_História           197 non-null    int64  
+ 22  genero_Mistério           197 non-null    int64  
+ 23  genero_Música             197 non-null    int64  
+ 24  genero_Romance            197 non-null    int64  
+ 25  genero_Terror             197 non-null    int64  
+ 26  genero_Thriller           197 non-null    int64  
+dtypes: float64(7), int64(20)
+memory usage: 43.1 KB
 
 ===== QUANTIDADE DE FILMES POR ANO =====
 
@@ -190,47 +99,185 @@ ano
 2024    201
 2025    200
 
+===== POPULARIDADE DOS PAÍSES =====
+
+codigos_paises
+US    32956.2987
+GB     4603.3268
+JP     2931.7372
+FR     2111.4132
+CA     1363.5851
+DE     1284.9927
+KR      979.3798
+HK      930.9840
+CN      895.1274
+IN      735.4602
+IT      604.3518
+AU      565.5536
+ES      452.4745
+NZ      273.8547
+BE      221.0505
+DK      149.0992
+BR      148.7128
+IE      144.7737
+SE      119.2543
+MX      110.7588
+RU      102.8048
+SU       96.4276
+CZ       80.4364
+BG       78.7244
+FI       67.0627
+TW       64.8347
+PL       64.0336
+CH       63.2975
+TH       46.8980
+AT       46.0193
+NL       45.7646
+ZA       42.7327
+AE       41.1715
+IS       34.6718
+AR       29.1402
+IR       26.9992
+ID       25.0014
+GR       24.0040
+RS       20.4789
+NO       18.6230
+TR       15.7282
+LU       13.9204
+HU       12.2999
+CL       10.2890
+XC        9.6268
+BS        8.5953
+PH        8.5809
+UA        8.4694
+CO        8.1221
+IL        7.6263
+JM        6.7582
+LY        5.9886
+MW        5.5402
+PE        4.5710
+RO        4.3114
+DZ        3.7286
+MA        3.6090
+KH        3.5963
+PR        3.1991
+CY        3.1533
+CU        2.0035
+SN        1.2010
+PT        0.4195
+
+===== TOP 30 ATORES =====
+
+elenco_principal
+Robert Downey Jr.         1359.4816
+Clark Gregg               1102.5464
+Gwyneth Paltrow           1076.7825
+Jeff Bridges              1070.9760
+Terrence Howard            975.2636
+Leslie Bibb                956.1672
+Bill Smitrovich            925.2041
+Shaun Toub                 902.6105
+Faran Tahir                900.8286
+Sayed Badreya              893.4994
+Samuel L. Jackson          679.7679
+Woody Harrelson            601.1836
+Scarlett Johansson         591.3609
+Brad Pitt                  552.9641
+Robert De Niro             545.0520
+Stanley Tucci              544.4818
+Morgan Freeman             515.6406
+Deepika Padukone           502.7140
+Amitabh Bachchan           501.6991
+Donald Sutherland          490.8152
+Tom Hanks                  486.1708
+Prabhas                    481.5079
+Saswata Chatterjee         470.6771
+Keya Nair                  470.6771
+Anna Ben                   470.6771
+గద్దె రాజేంద్ర ప్రసాద్     470.6771
+Shobana                    470.6771
+Pasupathy                  470.6771
+Kamal Haasan               470.6771
+Jackie Chan                467.1503
+
+===== TOP 30 DIRETORES =====
+
+diretores
+Jon Favreau             972.8212
+Nag Ashwin              470.6771
+Francis Lawrence        350.8515
+Steven Spielberg        348.2313
+Christopher Nolan       332.2839
+Ridley Scott            297.4732
+Chris Columbus          256.0974
+Martin Scorsese         249.1317
+Hayao Miyazaki          236.8281
+James Cameron           234.8833
+Robert Zemeckis         225.3446
+Denis Villeneuve        214.2820
+Peter Jackson           209.1969
+David Fincher           204.3972
+Quentin Tarantino       201.0566
+Ron Howard              189.9463
+Clint Eastwood          183.6479
+Tim Burton              182.5478
+Alfred Hitchcock        176.7470
+Anthony Russo           172.0724
+Joe Russo               172.0724
+Francis Ford Coppola    164.0921
+Sam Raimi               155.1739
+David Yates             149.5554
+Stanley Kubrick         143.3490
+Guy Ritchie             139.2551
+Shawn Levy              139.2371
+Joel Coen               134.2929
+James Gunn              134.0016
+Luc Besson              133.6784
+
 ===== ESTATÍSTICAS DESCRITIVAS =====
 
-               ano  orcamento_usd  bilheteria_usd  duracao_min          mes         lucro      mes_sen       mes_cos
-count  2208.000000   2.208000e+03    2.208000e+03  2208.000000  2208.000000  2.208000e+03  2208.000000  2.208000e+03
-mean   2019.999547   4.668191e+07    1.444794e+08   111.084239     7.043931  9.779751e+07    -0.117472 -3.020659e-02
-std       3.163639   6.965952e+07    2.961299e+08    20.729146     3.393185  2.517462e+08     0.705111  6.989653e-01
-min    2015.000000   2.525269e+03    7.189000e+00     8.000000     1.000000 -2.835128e+08    -1.000000 -1.000000e+00
-25%    2017.000000   6.052105e+06    1.735290e+07    98.000000     4.000000 -4.834915e+05    -0.866025 -8.660254e-01
-50%    2020.000000   1.743283e+07    4.237547e+07   109.000000     7.000000  2.520235e+07     0.000000 -1.836970e-16
-75%    2023.000000   5.288703e+07    1.234916e+08   122.000000    10.000000  7.686893e+07     0.500000  5.000000e-01
-max    2025.000000   7.198797e+08    3.715506e+09   242.000000    12.000000  3.266008e+09     1.000000  1.000000e+00
+               ano  orcamento_usd  duracao_min      pop_pais      mes_sen       mes_cos       elenco      direcao  genero_Animação  genero_Aventura  genero_Ação  genero_Cinema TV  genero_Comédia  genero_Crime  genero_Documentário  genero_Drama  genero_Família  genero_Fantasia  genero_Faroeste  genero_Ficção científica  genero_Guerra  genero_História  genero_Mistério  genero_Música  genero_Romance  genero_Terror  genero_Thriller
+count  2208.000000   2.208000e+03  2208.000000   2208.000000  2208.000000  2.208000e+03  2208.000000  2208.000000      2208.000000      2208.000000  2208.000000       2208.000000     2208.000000   2208.000000          2208.000000    2208.00000     2208.000000      2208.000000      2208.000000               2208.000000    2208.000000      2208.000000      2208.000000    2208.000000     2208.000000    2208.000000      2208.000000
+mean   2019.999547   3.902716e+07   111.084239  15137.477517    -0.117472 -3.020659e-02   423.019590    23.172270         0.155797         0.237772     0.329710          0.013134        0.293931      0.140851             0.009058       0.37817        0.130888         0.164855         0.010417                  0.158062       0.030797         0.071558         0.093750       0.028533        0.127717       0.155344         0.265399
+std       3.163639   5.908103e+07    20.729146  13074.815346     0.705111  6.989653e-01   390.203074    51.509363         0.362745         0.425815     0.470214          0.113875        0.455664      0.347947             0.094763       0.48504        0.337354         0.371134         0.101552                  0.364881       0.172807         0.257813         0.291547       0.166526        0.333850       0.362315         0.441645
+min    2015.000000   2.000000e+03     8.000000      0.000000    -1.000000 -1.000000e+00     0.000000     0.000000         0.000000         0.000000     0.000000          0.000000        0.000000      0.000000             0.000000       0.00000        0.000000         0.000000         0.000000                  0.000000       0.000000         0.000000         0.000000       0.000000        0.000000       0.000000         0.000000
+25%    2017.000000   5.000000e+06    98.000000    970.124575    -0.866025 -8.660254e-01   122.169175     0.000000         0.000000         0.000000     0.000000          0.000000        0.000000      0.000000             0.000000       0.00000        0.000000         0.000000         0.000000                  0.000000       0.000000         0.000000         0.000000       0.000000        0.000000       0.000000         0.000000
+50%    2020.000000   1.479561e+07   109.000000  23061.304300     0.000000 -1.836970e-16   345.191300     5.280050         0.000000         0.000000     0.000000          0.000000        0.000000      0.000000             0.000000       0.00000        0.000000         0.000000         0.000000                  0.000000       0.000000         0.000000         0.000000       0.000000        0.000000       0.000000         0.000000
+75%    2023.000000   4.500000e+07   122.000000  27335.805600     0.500000  5.000000e-01   604.567900    24.840950         0.000000         0.000000     1.000000          0.000000        1.000000      0.000000             0.000000       1.00000        0.000000         0.000000         0.000000                  0.000000       0.000000         0.000000         0.000000       0.000000        0.000000       0.000000         1.000000
+max    2025.000000   6.588000e+08   242.000000  31544.120300     1.000000  1.000000e+00  3729.816200   957.587300         1.000000         1.000000     1.000000          1.000000        1.000000      1.000000             1.000000       1.00000        1.000000         1.000000         1.000000                  1.000000       1.000000         1.000000         1.000000       1.000000        1.000000       1.000000         1.000000
 
-===== ESTATÍSTICAS DO LUCRO - TREINO =====
+===== BILHETERIA - TREINO =====
 
 count    2.208000e+03
-mean     9.779751e+07
-std      2.517462e+08
-min     -2.835128e+08
-25%     -4.834915e+05
-50%      2.520235e+07
-75%      7.686893e+07
-max      3.266008e+09
+mean     1.190982e+08
+std      2.426541e+08
+min      7.000000e+00
+25%      1.472298e+07
+50%      3.713395e+07
+75%      1.005889e+08
+max      2.942661e+09
 
-===== ESTATÍSTICAS DO LUCRO - TESTE =====
+===== BILHETERIA - TESTE =====
 
 count    1.970000e+02
-mean     6.272832e+07
-std      2.283741e+08
-min     -1.490891e+08
-25%     -1.870269e+06
-50%      2.312192e+07
-75%      3.979341e+07
-max      2.216150e+09
+mean     1.037776e+08
+std      2.671372e+08
+min      7.000000e+00
+25%      1.813105e+07
+50%      3.517546e+07
+75%      5.852728e+07
+max      2.523148e+09
 
-===== VALORES AUSENTES =====
+===== VALORES AUSENTES - TREINO =====
 
 ano                         0
 orcamento_usd               0
 duracao_min                 0
+pop_pais                    0
 mes_sen                     0
 mes_cos                     0
+elenco                      0
+direcao                     0
 genero_Animação             0
 genero_Aventura             0
 genero_Ação                 0
@@ -250,128 +297,63 @@ genero_Música               0
 genero_Romance              0
 genero_Terror               0
 genero_Thriller             0
-pais_AE                     0
-pais_AR                     0
-pais_AU                     0
-pais_BE                     0
-pais_BG                     0
-pais_BR                     0
-pais_BS                     0
-pais_CA                     0
-pais_CH                     0
-pais_CL                     0
-pais_CN                     0
-pais_CY                     0
-pais_CZ                     0
-pais_DE                     0
-pais_DK                     0
-pais_ES                     0
-pais_FI                     0
-pais_FR                     0
-pais_GB                     0
-pais_GR                     0
-pais_HK                     0
-pais_HU                     0
-pais_ID                     0
-pais_IE                     0
-pais_IN                     0
-pais_IR                     0
-pais_IS                     0
-pais_IT                     0
-pais_JP                     0
-pais_KH                     0
-pais_KR                     0
-pais_MA                     0
-pais_MW                     0
-pais_MX                     0
-pais_NL                     0
-pais_NO                     0
-pais_NZ                     0
-pais_PH                     0
-pais_PL                     0
-pais_PR                     0
-pais_RS                     0
-pais_RU                     0
-pais_SE                     0
-pais_TH                     0
-pais_TR                     0
-pais_TW                     0
-pais_UA                     0
-pais_US                     0
-pais_ZA                     0
+
+===== VALORES AUSENTES - TESTE =====
+
+ano                         0
+orcamento_usd               0
+duracao_min                 0
+pop_pais                    0
+mes_sen                     0
+mes_cos                     0
+elenco                      0
+direcao                     0
+genero_Animação             0
+genero_Aventura             0
+genero_Ação                 0
+genero_Cinema TV            0
+genero_Comédia              0
+genero_Crime                0
+genero_Documentário         0
+genero_Drama                0
+genero_Família              0
+genero_Fantasia             0
+genero_Faroeste             0
+genero_Ficção científica    0
+genero_Guerra               0
+genero_História             0
+genero_Mistério             0
+genero_Música               0
+genero_Romance              0
+genero_Terror               0
+genero_Thriller             0
 
 ===== VARIÁVEIS EXPLICATIVAS =====
 
 1. ano
 2. orcamento_usd
 3. duracao_min
-4. mes_sen
-5. mes_cos
-6. genero_Animação
-7. genero_Aventura
-8. genero_Ação
-9. genero_Cinema TV
-10. genero_Comédia
-11. genero_Crime
-12. genero_Documentário
-13. genero_Drama
-14. genero_Família
-15. genero_Fantasia
-16. genero_Faroeste
-17. genero_Ficção científica
-18. genero_Guerra
-19. genero_História
-20. genero_Mistério
-21. genero_Música
-22. genero_Romance
-23. genero_Terror
-24. genero_Thriller
-25. pais_AE
-26. pais_AR
-27. pais_AU
-28. pais_BE
-29. pais_BG
-30. pais_BR
-31. pais_BS
-32. pais_CA
-33. pais_CH
-34. pais_CL
-35. pais_CN
-36. pais_CY
-37. pais_CZ
-38. pais_DE
-39. pais_DK
-40. pais_ES
-41. pais_FI
-42. pais_FR
-43. pais_GB
-44. pais_GR
-45. pais_HK
-46. pais_HU
-47. pais_ID
-48. pais_IE
-49. pais_IN
-50. pais_IR
-51. pais_IS
-52. pais_IT
-53. pais_JP
-54. pais_KH
-55. pais_KR
-56. pais_MA
-57. pais_MW
-58. pais_MX
-59. pais_NL
-60. pais_NO
-61. pais_NZ
-62. pais_PH
-63. pais_PL
-64. pais_PR
-65. pais_RS
-66. pais_RU
-67. pais_SE
-68. pais_TH
-69. pais_TR
-70. pais_TW
-71. pais_UA
-72. pais_US
-73. pais_ZA
+4. pop_pais
+5. mes_sen
+6. mes_cos
+7. elenco
+8. direcao
+9. genero_Animação
+10. genero_Aventura
+11. genero_Ação
+12. genero_Cinema TV
+13. genero_Comédia
+14. genero_Crime
+15. genero_Documentário
+16. genero_Drama
+17. genero_Família
+18. genero_Fantasia
+19. genero_Faroeste
+20. genero_Ficção científica
+21. genero_Guerra
+22. genero_História
+23. genero_Mistério
+24. genero_Música
+25. genero_Romance
+26. genero_Terror
+27. genero_Thriller

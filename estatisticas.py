@@ -62,7 +62,7 @@ def analise_univariada(df, coluna):
 def heatmap(df):
     correlacao = df.corr(method='pearson')
 
-    plt.figure(figsize=(12, 8))
+    plt.figure(figsize=(12, 10))
 
     sns.heatmap(
         correlacao,
@@ -72,10 +72,13 @@ def heatmap(df):
         linewidths=0.5,
         vmin=-1,
         vmax=1,
-        center=0
+        center=0,
+        square=True
     )
 
     plt.title('Matriz de Correlação')
+    plt.xticks(rotation=45, ha='right')
+    plt.yticks(rotation=0)
     plt.tight_layout()
     plt.savefig('graficos/matriz_corr.png', dpi=300)
     plt.close()
@@ -101,7 +104,7 @@ def frequencias(df, titulo, coisa):
 
     ax.invert_yaxis()
     ax.bar_label(barras, padding=5, fontsize=10)
-    ax.set_xlim(0, freq.max() * 1.15)
+    ax.set_xlim(0, max(1, freq.max() * 1.15))
 
     ax.set_title(titulo, fontsize=16, fontweight='bold', pad=15)
     ax.set_xlabel('Frequência')
@@ -168,7 +171,7 @@ def boxplot_categorico(df, coluna, rotulo, titulo, top=None):
 
     if coluna in df.columns:
 
-        grupos = df.groupby(coluna)['lucro'].apply(list)
+        grupos = df.groupby(coluna)['bilheteria_usd'].apply(list)
 
         dados = pd.DataFrame({
             categoria: pd.Series(valores)
@@ -193,7 +196,7 @@ def boxplot_categorico(df, coluna, rotulo, titulo, top=None):
         )
 
         dados = pd.DataFrame({
-            c.replace(coluna, '', 1): df['lucro'].where(df[c] == 1)
+            c.replace(coluna, '', 1): df['bilheteria_usd'].where(df[c] == 1)
             for c in categorias
         })
 
@@ -208,9 +211,8 @@ def boxplot_categorico(df, coluna, rotulo, titulo, top=None):
         showfliers=False
     )
 
-    plt.axvline(0, color='red', linestyle='--')
     plt.title(titulo)
-    plt.xlabel('Lucro (milhões de dólares de 2025)')
+    plt.xlabel('Bilheteria (milhões de dólares)')
     plt.ylabel(rotulo)
     plt.grid(axis='x', alpha=0.3)
     plt.tight_layout()
@@ -218,28 +220,57 @@ def boxplot_categorico(df, coluna, rotulo, titulo, top=None):
     plt.close()
 
 
-analise_univariada(x, 'orcamento_usd')
-analise_univariada(x, 'duracao_min')
-analise_univariada(y, 'lucro')
+variaveis_quantitativas = [
+    'orcamento_usd',
+    'duracao_min',
+    'pop_pais',
+    'elenco',
+    'direcao',
+    'bilheteria_usd'
+]
+
+for coluna in variaveis_quantitativas:
+    analise_univariada(df, coluna)
+    boxplot(df, coluna)
+
 
 crr = heatmap(df[[
     'orcamento_usd',
     'duracao_min',
+    'pop_pais',
+    'elenco',
+    'direcao',
     'ano',
     'mes_sen',
     'mes_cos',
-    'lucro'
+    'bilheteria_usd'
 ]])
 
-freq_gen = frequencias(df.filter(regex='^genero_'),'Frequências Gêneros','Gêneros')
-freq_pais = frequencias(df.filter(regex='^pais_'),'Frequências Países','Países')
 
-scatterplot(df, 'orcamento_usd', 'lucro')
-scatterplot(df, 'duracao_min', 'lucro')
-boxplot_categorico(df, 'genero_', 'Gênero','Boxplot Gêneros')
-boxplot_categorico(df, 'pais_', 'País', 'Boxplot Países', top=15)
-boxplot_categorico(df, 'ano', 'Ano', 'Boxplot Anos')
-boxplot_categorico(df, 'mes', 'Mês','Boxplot Meses')
+freq_gen = frequencias(
+    df.filter(regex='^genero_'),
+    'Frequências Gêneros',
+    'Gêneros'
+)
+
+
+for coluna in variaveis_quantitativas:
+    if coluna != 'bilheteria_usd':
+        scatterplot(df, coluna, 'bilheteria_usd')
+
+
+boxplot_categorico(
+    df, 'genero_', 'Gênero', 'Boxplot Gêneros'
+)
+
+boxplot_categorico(
+    df, 'ano', 'Ano', 'Boxplot Anos'
+)
+
+boxplot_categorico(
+    df, 'mes', 'Mês', 'Boxplot Meses'
+)
+
 
 print('Análise exploratória concluída.')
 print('Gráficos salvos na pasta graficos/')

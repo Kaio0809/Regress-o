@@ -2,68 +2,186 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
+Path('dados').mkdir(exist_ok=True)
+Path('resultados').mkdir(exist_ok=True)
+
 url = 'https://raw.githubusercontent.com/Kaio0809/Dataset_Filmes/refs/heads/main/dados/filmes_completos.csv'
 
-df_filmes = pd.read_csv(url, sep=',', encoding='utf-8', index_col=False)
+df_filmes = pd.read_csv(
+    url,
+    sep=',',
+    encoding='utf-8',
+    index_col=False
+)
 
-df = df_filmes[['data_lancamento','ano','generos','orcamento_usd','bilheteria_usd','duracao_min','codigos_paises']].copy()
+colunas = [
+    'data_lancamento',
+    'ano',
+    'generos',
+    'orcamento_usd',
+    'bilheteria_usd',
+    'duracao_min',
+    'codigos_paises',
+    'popularidade',
+    'elenco_principal',
+    'diretores'
+]
 
-inflacao_dolar_cpi = {2000: 3.4,2001: 1.6,2002: 2.4,2003: 1.9,2004: 3.3,2005: 3.4,2006: 2.5,2007: 4.1,2008: 0.1,2009: 2.7,2010: 1.5,
-    2011: 3.0,2012: 1.7,2013: 1.5,2014: 0.8,2015: 0.7,2016: 2.1,2017: 2.1,2018: 1.9,2019: 2.3,2020: 1.4,
-    2021: 7.0,2022: 6.5,2023: 3.4,2024: 2.9,2025: 2.7,2026: 3.7}
+df = df_filmes[colunas].copy()
 
-def fator_correcao(ano, ano_base=2025):
-    ano = int(ano)
+historico = df.dropna(subset=['ano', 'popularidade']).copy()
+historico = historico[historico['popularidade'] >= 0]
 
-    if ano < ano_base:
-        return np.prod([1 + inflacao_dolar_cpi[a] / 100 for a in range(ano + 1, ano_base + 1)])
+df = df[
+    (df['orcamento_usd'] > 0) &
+    (df['bilheteria_usd'] > 0) &
+    (df['duracao_min'] > 0)
+].copy()
 
-    if ano > ano_base:
-        return 1 / np.prod([1 + inflacao_dolar_cpi[a] / 100 for a in range(ano_base + 1, ano + 1)])
+df['mes'] = pd.to_datetime(
+    df['data_lancamento'],
+    errors='coerce'
+).dt.month
 
-    return 1.0
-
-
-df = df[(df['orcamento_usd'] > 0) & (df['bilheteria_usd'] > 0) & (df['duracao_min'] > 0)].copy()
-df['mes'] = pd.to_datetime(df['data_lancamento'],errors='coerce').dt.month
 df = df.dropna().copy()
-
 df = df[df['ano'].between(2015, 2026)].copy()
-
-df['fator_correcao'] = df['ano'].map(fator_correcao)
-
-df['orcamento_usd'] *= df['fator_correcao']
-df['bilheteria_usd'] *= df['fator_correcao']
-
-df['lucro'] = df['bilheteria_usd'] - df['orcamento_usd']
-
-df = df.drop(columns='fator_correcao')
-
 
 df['mes_sen'] = np.sin(2 * np.pi * (df['mes'] - 1) / 12)
 df['mes_cos'] = np.cos(2 * np.pi * (df['mes'] - 1) / 12)
 
+
+def separar_itens(valor):
+    if pd.isna(valor):
+        return []
+
+    return list(dict.fromkeys(
+        item.strip()
+        for item in str(valor).split(',')
+        if item.strip() not in ['', 'False', '-', '[]']
+    ))
+
+
+def popularidade_individual(dados, coluna):
+    base = dados[[coluna, 'popularidade']].copy()
+
+    base[coluna] = base[coluna].apply(separar_itens)
+    base = base.explode(coluna).dropna(subset=[coluna])
+
+    return (
+        base.groupby(coluna)['popularidade']
+        .sum()
+        .sort_values(ascending=False)
+    )
+
+
+def popularidade_acumulada(df, historico, coluna):
+    resultado = pd.Series(0.0, index=df.index)
+
+    for ano in sorted(df['ano'].unique()):
+        dados_anteriores = historico[historico['ano'] < ano]
+
+        popularidades = popularidade_individual(
+            dados_anteriores,
+            coluna
+        )
+
+        indices = df['ano'] == ano
+
+        resultado.loc[indices] = df.loc[indices, coluna].apply(
+            lambda valor: sum(
+                popularidades.get(item, 0)
+                for item in separar_itens(valor)
+            )
+        )
+
+    return resultado
+
+
+df['elenco'] = popularidade_acumulada(
+    df,
+    historico,
+    'elenco_principal'
+)
+
+df['direcao'] = popularidade_acumulada(
+    df,
+    historico,
+    'diretores'
+)
+
+df['pop_pais'] = popularidade_acumulada(
+    df,
+    historico,
+    'codigos_paises'
+)
+
+historico_treino = historico[historico['ano'] <= 2025]
+
+pop_atores = popularidade_individual(
+    historico_treino,
+    'elenco_principal'
+)
+
+pop_diretores = popularidade_individual(
+    historico_treino,
+    'diretores'
+)
+
+pop_paises = popularidade_individual(
+    historico_treino,
+    'codigos_paises'
+)
+
 teste = df[df['ano'] == 2026].copy()
 df = df[df['ano'].between(2015, 2025)].copy()
 
-colunas = ['ano','generos','orcamento_usd','duracao_min','codigos_paises','mes_sen','mes_cos']
+colunas = [
+    'ano',
+    'generos',
+    'orcamento_usd',
+    'duracao_min',
+    'pop_pais',
+    'mes_sen',
+    'mes_cos',
+    'elenco',
+    'direcao'
+]
 
 xtreino = df[colunas].copy()
-ytreino = df['lucro'].copy()
+ytreino = df['bilheteria_usd'].copy()
 
 xteste = teste[colunas].copy()
-yteste = teste['lucro'].copy()
+yteste = teste['bilheteria_usd'].copy()
 
-for coluna, prefixo in [('generos', 'genero_'),('codigos_paises', 'pais_')]:
-    encoded_treino = (xtreino[coluna].str.replace(', ', ',', regex=False).str.get_dummies(sep=',').add_prefix(prefixo))
+for coluna, prefixo in [('generos', 'genero_')]:
+    encoded_treino = (
+        xtreino[coluna]
+        .str.replace(', ', ',', regex=False)
+        .str.get_dummies(sep=',')
+        .add_prefix(prefixo)
+    )
 
-    encoded_teste = (xteste[coluna].str.replace(', ', ',', regex=False).str.get_dummies(sep=',').add_prefix(prefixo))
+    encoded_teste = (
+        xteste[coluna]
+        .str.replace(', ', ',', regex=False)
+        .str.get_dummies(sep=',')
+        .add_prefix(prefixo)
+    )
 
-    encoded_teste = encoded_teste.reindex(columns=encoded_treino.columns,fill_value=0)
+    encoded_teste = encoded_teste.reindex(
+        columns=encoded_treino.columns,
+        fill_value=0
+    )
 
-    xtreino = pd.concat([xtreino.drop(columns=coluna), encoded_treino],axis=1)
+    xtreino = pd.concat(
+        [xtreino.drop(columns=coluna), encoded_treino],
+        axis=1
+    )
 
-    xteste = pd.concat([xteste.drop(columns=coluna), encoded_teste],axis=1)
+    xteste = pd.concat(
+        [xteste.drop(columns=coluna), encoded_teste],
+        axis=1
+    )
 
 xtreino.to_csv('dados/x_treino.csv', index=False)
 ytreino.to_csv('dados/y_treino.csv', index=False)
@@ -76,8 +194,9 @@ with open('resultados/informacoes.txt', 'w', encoding='utf-8') as arquivo:
     arquivo.write('===== INFORMAÇÕES GERAIS =====\n\n')
 
     arquivo.write(f'Dataset original: {df_filmes.shape}\n')
-    arquivo.write(f'Período de treinamento: 2015 a 2025\n')
-    arquivo.write(f'Período de teste: 2026\n\n')
+    arquivo.write('Período de treinamento: 2015 a 2025\n')
+    arquivo.write('Período de teste: 2026\n')
+    arquivo.write('Variável resposta: bilheteria_usd\n\n')
 
     arquivo.write(f'X treino: {xtreino.shape}\n')
     arquivo.write(f'Y treino: {ytreino.shape}\n')
@@ -93,17 +212,29 @@ with open('resultados/informacoes.txt', 'w', encoding='utf-8') as arquivo:
     arquivo.write('\n===== QUANTIDADE DE FILMES POR ANO =====\n\n')
     arquivo.write(df.groupby('ano').size().to_string())
 
-    arquivo.write('\n\n===== ESTATÍSTICAS DESCRITIVAS =====\n\n')
-    arquivo.write(df.describe().to_string())
+    arquivo.write('\n\n===== POPULARIDADE DOS PAÍSES =====\n\n')
+    arquivo.write(pop_paises.to_string())
 
-    arquivo.write('\n\n===== ESTATÍSTICAS DO LUCRO - TREINO =====\n\n')
+    arquivo.write('\n\n===== TOP 30 ATORES =====\n\n')
+    arquivo.write(pop_atores.head(30).to_string())
+
+    arquivo.write('\n\n===== TOP 30 DIRETORES =====\n\n')
+    arquivo.write(pop_diretores.head(30).to_string())
+
+    arquivo.write('\n\n===== ESTATÍSTICAS DESCRITIVAS =====\n\n')
+    arquivo.write(xtreino.describe().to_string())
+
+    arquivo.write('\n\n===== BILHETERIA - TREINO =====\n\n')
     arquivo.write(ytreino.describe().to_string())
 
-    arquivo.write('\n\n===== ESTATÍSTICAS DO LUCRO - TESTE =====\n\n')
+    arquivo.write('\n\n===== BILHETERIA - TESTE =====\n\n')
     arquivo.write(yteste.describe().to_string())
 
-    arquivo.write('\n\n===== VALORES AUSENTES =====\n\n')
+    arquivo.write('\n\n===== VALORES AUSENTES - TREINO =====\n\n')
     arquivo.write(xtreino.isna().sum().to_string())
+
+    arquivo.write('\n\n===== VALORES AUSENTES - TESTE =====\n\n')
+    arquivo.write(xteste.isna().sum().to_string())
 
     arquivo.write('\n\n===== VARIÁVEIS EXPLICATIVAS =====\n\n')
 
@@ -115,4 +246,4 @@ print(f'Y treino: {ytreino.shape}')
 print(f'X teste: {xteste.shape}')
 print(f'Y teste: {yteste.shape}')
 
-print(f'\nArquivos salvos em: dados/ ou resultados/')
+print('\nArquivos salvos em: dados/ ou resultados/')
