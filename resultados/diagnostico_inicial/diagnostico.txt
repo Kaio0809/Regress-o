@@ -1,0 +1,81 @@
+===== TESTES DE HIPÓTESES =====
+
+        Teste  Estatistica      p_valor  Rejeitar_H0
+  Jarque-Bera 74673.566705 0.000000e+00         True
+Breusch-Pagan   338.835670 1.215329e-55         True
+        RESET     0.587528 4.434595e-01        False
+
+===== VIF =====
+
+                Variavel      VIF
+           orcamento_usd 2.016285
+            genero_Drama 1.917000
+          genero_Família 1.865489
+         genero_Aventura 1.733889
+         genero_Animação 1.730393
+           genero_Terror 1.660700
+             genero_Ação 1.645374
+             duracao_min 1.595751
+          genero_Comédia 1.595413
+                  elenco 1.562868
+         genero_Thriller 1.532367
+         genero_Fantasia 1.377746
+            genero_Crime 1.336015
+          genero_Romance 1.317385
+genero_Ficção científica 1.309846
+         genero_História 1.298313
+                pop_pais 1.255775
+                 direcao 1.221987
+         genero_Mistério 1.164147
+           genero_Guerra 1.136216
+     genero_Documentário 1.114794
+           genero_Música 1.071785
+                     ano 1.054976
+                 mes_sen 1.050051
+        genero_Cinema TV 1.041688
+         genero_Faroeste 1.031314
+                 mes_cos 1.028203
+
+===== ANÁLISE DOS RESÍDUOS =====
+
+count                        2.208000e+03
+mean                         2.163263e-11
+std                          1.711312e+02
+min                         -8.804058e+02
+25%                         -5.431629e+01
+50%                         -9.452466e+00
+75%                          3.495493e+01
+max                          2.001197e+03
+variancia                    2.928589e+04
+assimetria                   3.407974e+00
+curtose_Pearson              3.072908e+01
+MAE                          8.897802e+01
+RMSE                         1.710924e+02
+erro_padrao_residual         1.721877e+02
+residuos_positivos_pct       4.470109e+01
+residuos_negativos_pct       5.529891e+01
+studentizados_maior_2_pct    4.347826e+00
+studentizados_maior_3_pct    2.264493e+00
+
+===== RESUMO DE INFLUÊNCIA =====
+
+Observacoes           2208.000000
+Outliers                50.000000
+Alta_alavancagem       120.000000
+Influentes             103.000000
+Limite_alavancagem       0.025362
+Limite_cook              0.001812
+
+===== TOP 10 DISTÂNCIA DE COOK =====
+
+ observacao   observado    ajustado     residuo  residuo_studentizado  alavancagem     cook  outlier  alta_alavancagem  influente
+        817 1662.020819  848.104913  813.915906              5.221687     0.180530 0.214525     True              True       True
+        803 2942.661253 1168.172638 1774.488615             10.526559     0.041550 0.171561     True              True       True
+       2031 2270.700370  269.503682 2001.196688             11.697696     0.012869 0.063712     True             False       True
+       1423 1004.004592 1724.149190 -720.144598             -4.370958     0.084450 0.062938     True              True       True
+       1409 2334.484620 1293.639946 1040.844674              6.137492     0.029969 0.041563     True              True       True
+        229  966.550600  594.099376  372.451224              2.374153     0.169925 0.041210    False              True       True
+        604 2052.415039  957.495033 1094.920006              6.443680     0.026149 0.039817     True              True       True
+       2017 1868.208796  480.834388 1387.374408              8.124183     0.016388 0.039274     True             False       True
+       2108   36.487214  916.893044 -880.405830             -5.187507     0.028497 0.028191     True              True       True
+         12 2068.223624  707.486750 1360.736874              7.945946     0.010871 0.024783     True             False       True

@@ -1,0 +1,35 @@
+
+===== MODELO =====
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         bilheteria_usd   R-squared:                       0.495
+Model:                            OLS   Adj. R-squared:                  0.493
+Method:                 Least Squares   F-statistic:                     53.33
+Date:                Fri, 04 Dec 2026   Prob (F-statistic):           1.34e-61
+Time:                        15:10:51   Log-Likelihood:                -14504.
+No. Observations:                2208   AIC:                         2.902e+04
+Df Residuals:                    2201   BIC:                         2.906e+04
+Df Model:                           6                                         
+Covariance Type:                  HC3                                         
+===================================================================================
+                      coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------
+const             -88.0051     32.145     -2.738      0.006    -151.042     -24.968
+ano                -5.7025      1.242     -4.590      0.000      -8.139      -3.266
+orcamento_usd       2.6369      0.176     14.981      0.000       2.292       2.982
+duracao_min         0.8768      0.247      3.552      0.000       0.393       1.361
+elenco              0.0399      0.025      1.617      0.106      -0.008       0.088
+genero_Animação    80.2252     15.052      5.330      0.000      50.708     109.743
+genero_Terror      38.2528      7.531      5.080      0.000      23.485      53.021
+==============================================================================
+Omnibus:                     1757.564   Durbin-Watson:                   1.658
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):            74185.146
+Skew:                           3.401   Prob(JB):                         0.00
+Kurtosis:                      30.570   Cond. No.                     3.90e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 3.9e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.

@@ -1,3 +1,4 @@
+
 ===== TABELA ANOVA =====
 
     Fonte           SQ     GL           QM         F  p_valor
@@ -7,13 +8,17 @@ Regressão 6.531647e+07   27.0 2.419128e+06 81.593342      0.0
 
 ===== MÉTRICAS =====
 
-R2                          0.502626
-R2_ajustado                 0.496466
-AIC                     29030.005320
-BIC                     29189.600907
-Erro_padrao_residual      172.187690
-F_global                   81.593342
-p_valor_F                   0.000000
+n                       2.208000e+03
+Variaveis               2.700000e+01
+R2                      5.026261e-01
+R2_ajustado             4.964659e-01
+AIC                     2.903001e+04
+BIC                     2.918960e+04
+SQRes                   6.463395e+07
+Erro_padrao_residual    1.721877e+02
+F_global                8.159334e+01
+p_valor_F               0.000000e+00
+dtype: float64
 
 ===== COEFICIENTES =====
 

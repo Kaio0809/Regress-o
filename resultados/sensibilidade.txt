@@ -1,0 +1,103 @@
+
+===== MÉTRICAS =====
+
+                     n        R2  R2_ajustado  Erro_padrao_residual
+Completo        2208.0  0.502626     0.496466            172.187690
+Sem_top10       2198.0  0.504603     0.498439            149.452448
+Sem_influentes  2105.0  0.630417     0.625613             86.086483
+
+===== COEFICIENTES =====
+
+                           Completo  Sem_top10  Sem_influentes
+const                    -94.771348 -63.113832      -36.644848
+ano                       -5.671027  -5.621203       -3.424316
+orcamento_usd              2.498382   2.443448        2.261140
+duracao_min                1.104244   0.923417        0.600108
+pop_pais                  -0.000006   0.000175        0.000194
+mes_sen                    9.009353   8.685585        0.397153
+mes_cos                   -0.180936  -4.436065       -0.814372
+elenco                     0.044371   0.029749        0.004899
+direcao                    0.069374  -0.241044       -0.034911
+genero_Animação           69.271600  50.529545       30.346264
+genero_Aventura           23.373614  17.901027        5.584577
+genero_Ação               -3.103146  -9.784390       -0.023083
+genero_Cinema TV          11.982585  -0.049345        3.869999
+genero_Comédia           -13.264202  -9.946515       -8.812652
+genero_Crime             -14.508851  -8.636945       -5.206420
+genero_Documentário       17.320920   5.683013        4.440035
+genero_Drama             -13.955820 -15.691617       -8.262358
+genero_Família            21.747916  23.568006       11.990330
+genero_Fantasia          -31.455636 -23.416777      -12.590030
+genero_Faroeste          -53.711857 -40.102396      -29.754682
+genero_Ficção científica -11.113635  -7.697507      -16.335425
+genero_Guerra              5.809502  11.357034       -6.810006
+genero_História          -39.673051 -29.354410      -23.682393
+genero_Mistério           -3.621247 -12.312771        0.966624
+genero_Música             10.389559  10.507817        7.675196
+genero_Romance            20.609225  16.575010        8.578678
+genero_Terror             35.316682  26.718890       24.983506
+genero_Thriller           -8.911439  -3.126332       -9.108526
+
+===== VALORES-P =====
+
+                              Completo     Sem_top10  Sem_influentes
+const                     2.536102e-03  6.946419e-03    1.192039e-02
+ano                       1.166132e-05  4.075175e-07    7.160436e-08
+orcamento_usd             6.886570e-37  5.915645e-58   9.301892e-125
+duracao_min               1.669056e-05  9.781808e-07    6.292444e-07
+pop_pais                  9.843270e-01  4.760049e-01    1.904270e-01
+mes_sen                   8.801736e-02  5.862563e-02    8.820806e-01
+mes_cos                   9.749223e-01  3.587993e-01    7.726346e-01
+elenco                    1.117625e-01  7.268648e-02    5.475650e-01
+direcao                   7.526277e-01  2.755136e-02    6.137707e-01
+genero_Animação           5.448003e-05  1.245227e-04    5.077517e-05
+genero_Aventura           5.765292e-02  1.214169e-01    4.114948e-01
+genero_Ação               7.595000e-01  2.918901e-01    9.964287e-01
+genero_Cinema TV          3.973680e-01  9.963385e-01    5.957286e-01
+genero_Comédia            1.701264e-01  2.646204e-01    1.075223e-01
+genero_Crime              1.456029e-01  3.435193e-01    3.464886e-01
+genero_Documentário       2.540634e-01  6.629980e-01    5.894128e-01
+genero_Drama              9.804894e-02  3.501905e-02    1.010067e-01
+genero_Família            2.341431e-01  1.398842e-01    1.749247e-01
+genero_Fantasia           2.524779e-02  6.010985e-02    8.188166e-02
+genero_Faroeste           2.990674e-03  1.884312e-02    4.665325e-02
+genero_Ficção científica  3.858503e-01  5.124271e-01    1.634776e-02
+genero_Guerra             7.154524e-01  4.733693e-01    4.855889e-01
+genero_História           2.407758e-04  1.491277e-03    3.795344e-04
+genero_Mistério           7.522734e-01  1.021658e-01    8.652417e-01
+genero_Música             6.005247e-01  5.950930e-01    4.327032e-01
+genero_Romance            3.531103e-02  6.211310e-02    1.256957e-01
+genero_Terror             2.201342e-04  7.992979e-04    9.526256e-06
+genero_Thriller           3.248438e-01  7.056865e-01    6.021325e-02
+
+===== SIGNIFICÂNCIA =====
+
+                          Completo  Sem_top10  Sem_influentes
+const                         True       True            True
+ano                           True       True            True
+orcamento_usd                 True       True            True
+duracao_min                   True       True            True
+pop_pais                     False      False           False
+mes_sen                      False      False           False
+mes_cos                      False      False           False
+elenco                       False      False           False
+direcao                      False       True           False
+genero_Animação               True       True            True
+genero_Aventura              False      False           False
+genero_Ação                  False      False           False
+genero_Cinema TV             False      False           False
+genero_Comédia               False      False           False
+genero_Crime                 False      False           False
+genero_Documentário          False      False           False
+genero_Drama                 False       True           False
+genero_Família               False      False           False
+genero_Fantasia               True      False           False
+genero_Faroeste               True       True            True
+genero_Ficção científica     False      False            True
+genero_Guerra                False      False           False
+genero_História               True       True            True
+genero_Mistério              False      False           False
+genero_Música                False      False           False
+genero_Romance                True      False           False
+genero_Terror                 True       True            True
+genero_Thriller              False      False           False

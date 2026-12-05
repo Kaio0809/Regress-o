@@ -1,0 +1,24 @@
+===== COMPARAÇÃO DOS DIAGNÓSTICOS =====
+
+               R2  R2_ajustado  VIF_maximo  Outliers  Influentes
+Inicial  0.502626     0.496466    2.016285      50.0       103.0
+Final    0.494870     0.493493    1.453101      51.0       129.0
+
+===== MÉTRICAS DE BILHETERIA =====
+
+              n         MAE           MSE        RMSE       Vies  R2_teste
+Baseline  197.0  128.684548  71234.740829  266.898372 -15.320606 -0.003306
+Inicial   197.0  107.768622  45232.832398  212.680118  19.930851  0.362918
+Final     197.0  108.811914  46171.350314  214.875197  21.845573  0.349699
+
+===== MÉTRICAS DE LUCRO =====
+
+              n         MAE           MSE        RMSE       Vies  R2_teste
+Baseline  197.0  128.684548  71234.740829  266.898372 -15.320606 -0.276588
+Inicial   197.0  107.768622  45232.832398  212.680118  19.930851  0.189389
+Final     197.0  108.811914  46171.350314  214.875197  21.845573  0.172570
+
+===== COBERTURA PREDITIVA =====
+
+Cobertura empírica: 94.42%
+Intervalos aproximados construídos com os erros da validação temporal, agrupados por orçamento.

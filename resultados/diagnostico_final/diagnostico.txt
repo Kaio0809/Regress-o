@@ -1,0 +1,60 @@
+===== TESTES DE HIPÓTESES =====
+
+        Teste  Estatistica      p_valor  Rejeitar_H0
+  Jarque-Bera 74185.145896 0.000000e+00         True
+Breusch-Pagan   341.606626 9.774882e-71         True
+        RESET     0.220852 6.384382e-01        False
+
+===== VIF =====
+
+       Variavel      VIF
+  orcamento_usd 1.453101
+         elenco 1.365967
+    duracao_min 1.334063
+genero_Animação 1.202645
+  genero_Terror 1.117026
+            ano 1.012188
+
+===== ANÁLISE DOS RESÍDUOS =====
+
+count                        2.208000e+03
+mean                        -6.936545e-13
+std                          1.724603e+02
+min                         -8.569387e+02
+25%                         -5.506439e+01
+50%                         -9.045910e+00
+75%                          3.568627e+01
+max                          1.995203e+03
+variancia                    2.974254e+04
+assimetria                   3.403811e+00
+curtose_Pearson              3.063480e+01
+MAE                          8.898344e+01
+RMSE                         1.724212e+02
+erro_padrao_residual         1.726952e+02
+residuos_positivos_pct       4.556159e+01
+residuos_negativos_pct       5.443841e+01
+studentizados_maior_2_pct    4.302536e+00
+studentizados_maior_3_pct    2.309783e+00
+
+===== RESUMO DE INFLUÊNCIA =====
+
+Observacoes           2208.000000
+Outliers                51.000000
+Alta_alavancagem       139.000000
+Influentes             129.000000
+Limite_alavancagem       0.006341
+Limite_cook              0.001812
+
+===== TOP 10 DISTÂNCIA DE COOK =====
+
+ observacao   observado    ajustado     residuo  residuo_studentizado  alavancagem     cook  outlier  alta_alavancagem  influente
+        803 2942.661253 1135.269067 1807.392186             10.658885     0.035903 0.604411     True              True       True
+       1423 1004.004592 1775.137795 -771.133203             -4.609738     0.061691 0.199586     True              True       True
+       1409 2334.484620 1299.165438 1035.319182              6.076903     0.026752 0.145011     True              True       True
+       2031 2270.700370  275.497353 1995.203017             11.596614     0.007452 0.144248     True              True       True
+        604 2052.415039  934.609492 1117.805547              6.543005     0.021372 0.133563     True              True       True
+         12 2068.223624  706.665024 1361.558600              7.914673     0.007692 0.069371     True              True       True
+       1811 1698.863816  565.811516 1133.052300              6.590846     0.009038 0.056595     True              True       True
+       2017 1868.208796  463.694351 1404.514445              8.157084     0.005918 0.056591     True             False       True
+       2108   36.487214  893.425934 -856.938720             -5.000966     0.015465 0.056120     True              True       True
+       1205 1921.426073  602.153928 1319.272145              7.663316     0.006255 0.052807     True             False       True

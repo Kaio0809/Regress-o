@@ -1,0 +1,56 @@
+
+===== MODELO =====
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         bilheteria_usd   R-squared:                       0.503
+Model:                            OLS   Adj. R-squared:                  0.496
+Method:                 Least Squares   F-statistic:                     16.76
+Date:                Fri, 04 Dec 2026   Prob (F-statistic):           8.45e-71
+Time:                        15:10:51   Log-Likelihood:                -14487.
+No. Observations:                2208   AIC:                         2.903e+04
+Df Residuals:                    2180   BIC:                         2.919e+04
+Df Model:                          27                                         
+Covariance Type:                  HC3                                         
+============================================================================================
+                               coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------------
+const                      -94.7713     31.355     -3.023      0.003    -156.261     -33.282
+ano                         -5.6710      1.291     -4.394      0.000      -8.202      -3.140
+orcamento_usd                2.4984      0.193     12.927      0.000       2.119       2.877
+duracao_min                  1.1042      0.256      4.315      0.000       0.602       1.606
+pop_pais                 -5.765e-06      0.000     -0.020      0.984      -0.001       0.001
+mes_sen                      9.0094      5.279      1.707      0.088      -1.343      19.361
+mes_cos                     -0.1809      5.755     -0.031      0.975     -11.467      11.105
+elenco                       0.0444      0.028      1.591      0.112      -0.010       0.099
+direcao                      0.0694      0.220      0.315      0.753      -0.362       0.501
+genero_Animação             69.2716     17.131      4.044      0.000      35.676     102.867
+genero_Aventura             23.3736     12.306      1.899      0.058      -0.760      47.507
+genero_Ação                 -3.1031     10.135     -0.306      0.759     -22.979      16.772
+genero_Cinema TV            11.9826     14.155      0.846      0.397     -15.777      39.742
+genero_Comédia             -13.2642      9.666     -1.372      0.170     -32.220       5.691
+genero_Crime               -14.5089      9.967     -1.456      0.146     -34.054       5.036
+genero_Documentário         17.3209     15.183      1.141      0.254     -12.453      47.095
+genero_Drama               -13.9558      8.432     -1.655      0.098     -30.491       2.580
+genero_Família              21.7479     18.274      1.190      0.234     -14.089      57.585
+genero_Fantasia            -31.4556     14.048     -2.239      0.025     -59.005      -3.907
+genero_Faroeste            -53.7119     18.072     -2.972      0.003     -89.153     -18.271
+genero_Ficção científica   -11.1136     12.813     -0.867      0.386     -36.241      14.014
+genero_Guerra                5.8095     15.934      0.365      0.715     -25.439      37.058
+genero_História            -39.6731     10.787     -3.678      0.000     -60.826     -18.520
+genero_Mistério             -3.6212     11.471     -0.316      0.752     -26.117      18.874
+genero_Música               10.3896     19.838      0.524      0.601     -28.514      49.293
+genero_Romance              20.6092      9.786      2.106      0.035       1.419      39.799
+genero_Terror               35.3167      9.543      3.701      0.000      16.603      54.030
+genero_Thriller             -8.9114      9.049     -0.985      0.325     -26.657       8.835
+==============================================================================
+Omnibus:                     1759.587   Durbin-Watson:                   1.664
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):            74673.567
+Skew:                           3.406   Prob(JB):                         0.00
+Kurtosis:                      30.664   Cond. No.                     2.30e+05
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 2.3e+05. This might indicate that there are
+strong multicollinearity or other numerical problems.

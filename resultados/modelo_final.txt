@@ -1,0 +1,85 @@
+
+===== MÉTODO ESCOLHIDO =====
+
+Backward_BIC
+
+===== MODELO FINAL =====
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         bilheteria_usd   R-squared:                       0.495
+Model:                            OLS   Adj. R-squared:                  0.493
+Method:                 Least Squares   F-statistic:                     53.33
+Date:                Fri, 04 Dec 2026   Prob (F-statistic):           1.34e-61
+Time:                        15:10:56   Log-Likelihood:                -14504.
+No. Observations:                2208   AIC:                         2.902e+04
+Df Residuals:                    2201   BIC:                         2.906e+04
+Df Model:                           6                                         
+Covariance Type:                  HC3                                         
+===================================================================================
+                      coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------
+const             -88.0051     32.145     -2.738      0.006    -151.042     -24.968
+ano                -5.7025      1.242     -4.590      0.000      -8.139      -3.266
+orcamento_usd       2.6369      0.176     14.981      0.000       2.292       2.982
+duracao_min         0.8768      0.247      3.552      0.000       0.393       1.361
+elenco              0.0399      0.025      1.617      0.106      -0.008       0.088
+genero_Animação    80.2252     15.052      5.330      0.000      50.708     109.743
+genero_Terror      38.2528      7.531      5.080      0.000      23.485      53.021
+==============================================================================
+Omnibus:                     1757.564   Durbin-Watson:                   1.658
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):            74185.146
+Skew:                           3.401   Prob(JB):                         0.00
+Kurtosis:                      30.570   Cond. No.                     3.90e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 3.9e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+===== COEFICIENTES =====
+
+                 Coeficiente  Erro_padrao          t       p_valor  IC_inferior  IC_superior  Significativo
+const             -88.005058    32.144850  -2.737765  6.235598e-03  -151.042472   -24.967644           True
+ano                -5.702520     1.242248  -4.590483  4.671308e-06    -8.138622    -3.266419           True
+orcamento_usd       2.636896     0.176011  14.981403  2.169729e-48     2.291730     2.982061           True
+duracao_min         0.876842     0.246828   3.552438  3.897049e-04     0.392801     1.360882           True
+elenco              0.039852     0.024638   1.617482  1.059176e-01    -0.008465     0.088169          False
+genero_Animação    80.225250    15.051840   5.329930  1.082811e-07    50.707954   109.742545           True
+genero_Terror      38.252765     7.530612   5.079636  4.099735e-07    23.484916    53.020613           True
+
+===== MÉTRICAS =====
+
+n                       2.208000e+03
+Variaveis               6.000000e+00
+R2                      4.948704e-01
+R2_ajustado             4.934934e-01
+AIC                     2.902217e+04
+BIC                     2.906207e+04
+SQRes                   6.564180e+07
+Erro_padrao_residual    1.726952e+02
+F_global                5.332592e+01
+p_valor_F               1.338686e-61
+dtype: float64
+
+===== TABELA ANOVA CONVENCIONAL =====
+
+    Fonte           SQ     GL           QM          F  p_valor
+Regressão 6.430862e+07    6.0 1.071810e+07 359.382999      0.0
+ Resíduos 6.564180e+07 2201.0 2.982362e+04        NaN      NaN
+    Total 1.299504e+08 2207.0          NaN        NaN      NaN
+
+===== TESTES PARCIAIS ROBUSTOS =====
+
+                 F GL_numerador GL_denominador p_valor Significativo
+Generos  20.258517          2.0         2201.0     0.0          True
+
+===== VALIDAÇÃO =====
+
+n                 603.000000
+MAE               102.738316
+MSE             37865.912350
+RMSE              194.591655
+R2_validacao        0.317309
+Name: Backward_BIC, dtype: float64

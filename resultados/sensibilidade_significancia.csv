@@ -1,0 +1,29 @@
+,Completo,Sem_top10,Sem_influentes
+const,True,True,True
+ano,True,True,True
+orcamento_usd,True,True,True
+duracao_min,True,True,True
+pop_pais,False,False,False
+mes_sen,False,False,False
+mes_cos,False,False,False
+elenco,False,False,False
+direcao,False,True,False
+genero_Animação,True,True,True
+genero_Aventura,False,False,False
+genero_Ação,False,False,False
+genero_Cinema TV,False,False,False
+genero_Comédia,False,False,False
+genero_Crime,False,False,False
+genero_Documentário,False,False,False
+genero_Drama,False,True,False
+genero_Família,False,False,False
+genero_Fantasia,True,False,False
+genero_Faroeste,True,True,True
+genero_Ficção científica,False,False,True
+genero_Guerra,False,False,False
+genero_História,True,True,True
+genero_Mistério,False,False,False
+genero_Música,False,False,False
+genero_Romance,True,False,False
+genero_Terror,True,True,True
+genero_Thriller,False,False,False

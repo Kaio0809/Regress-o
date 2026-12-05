@@ -1,0 +1,29 @@
+,Completo,Backward_AIC,Backward_BIC,Forward_AIC,Forward_BIC,Stepwise_AIC,Stepwise_BIC
+const,True,True,True,True,True,True,True
+ano,True,True,True,True,True,True,True
+orcamento_usd,True,True,True,True,True,True,True
+duracao_min,True,True,True,True,True,True,True
+pop_pais,True,False,False,False,False,False,False
+mes_sen,True,False,False,False,False,False,False
+mes_cos,True,False,False,False,False,False,False
+elenco,True,True,True,True,True,True,True
+direcao,True,False,False,False,False,False,False
+genero_Animação,True,True,True,True,True,True,True
+genero_Aventura,True,True,False,True,False,True,False
+genero_Ação,True,False,False,False,False,False,False
+genero_Cinema TV,True,False,False,False,False,False,False
+genero_Comédia,True,False,False,False,False,False,False
+genero_Crime,True,False,False,False,False,False,False
+genero_Documentário,True,False,False,False,False,False,False
+genero_Drama,True,False,False,False,False,False,False
+genero_Família,True,True,False,True,False,True,False
+genero_Fantasia,True,True,False,True,False,True,False
+genero_Faroeste,True,False,False,False,False,False,False
+genero_Ficção científica,True,False,False,False,False,False,False
+genero_Guerra,True,False,False,False,False,False,False
+genero_História,True,True,False,True,False,True,False
+genero_Mistério,True,False,False,False,False,False,False
+genero_Música,True,False,False,False,False,False,False
+genero_Romance,True,True,False,True,False,True,False
+genero_Terror,True,True,True,True,True,True,True
+genero_Thriller,True,False,False,False,False,False,False

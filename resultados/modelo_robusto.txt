@@ -1,0 +1,94 @@
+
+===== MODELO ROBUSTO HC3 =====
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         bilheteria_usd   R-squared:                       0.503
+Model:                            OLS   Adj. R-squared:                  0.496
+Method:                 Least Squares   F-statistic:                     16.76
+Date:                Fri, 04 Dec 2026   Prob (F-statistic):           8.45e-71
+Time:                        15:10:49   Log-Likelihood:                -14487.
+No. Observations:                2208   AIC:                         2.903e+04
+Df Residuals:                    2180   BIC:                         2.919e+04
+Df Model:                          27                                         
+Covariance Type:                  HC3                                         
+============================================================================================
+                               coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------------
+const                      -94.7713     31.355     -3.023      0.003    -156.261     -33.282
+ano                         -5.6710      1.291     -4.394      0.000      -8.202      -3.140
+orcamento_usd                2.4984      0.193     12.927      0.000       2.119       2.877
+duracao_min                  1.1042      0.256      4.315      0.000       0.602       1.606
+pop_pais                 -5.765e-06      0.000     -0.020      0.984      -0.001       0.001
+mes_sen                      9.0094      5.279      1.707      0.088      -1.343      19.361
+mes_cos                     -0.1809      5.755     -0.031      0.975     -11.467      11.105
+elenco                       0.0444      0.028      1.591      0.112      -0.010       0.099
+direcao                      0.0694      0.220      0.315      0.753      -0.362       0.501
+genero_Animação             69.2716     17.131      4.044      0.000      35.676     102.867
+genero_Aventura             23.3736     12.306      1.899      0.058      -0.760      47.507
+genero_Ação                 -3.1031     10.135     -0.306      0.759     -22.979      16.772
+genero_Cinema TV            11.9826     14.155      0.846      0.397     -15.777      39.742
+genero_Comédia             -13.2642      9.666     -1.372      0.170     -32.220       5.691
+genero_Crime               -14.5089      9.967     -1.456      0.146     -34.054       5.036
+genero_Documentário         17.3209     15.183      1.141      0.254     -12.453      47.095
+genero_Drama               -13.9558      8.432     -1.655      0.098     -30.491       2.580
+genero_Família              21.7479     18.274      1.190      0.234     -14.089      57.585
+genero_Fantasia            -31.4556     14.048     -2.239      0.025     -59.005      -3.907
+genero_Faroeste            -53.7119     18.072     -2.972      0.003     -89.153     -18.271
+genero_Ficção científica   -11.1136     12.813     -0.867      0.386     -36.241      14.014
+genero_Guerra                5.8095     15.934      0.365      0.715     -25.439      37.058
+genero_História            -39.6731     10.787     -3.678      0.000     -60.826     -18.520
+genero_Mistério             -3.6212     11.471     -0.316      0.752     -26.117      18.874
+genero_Música               10.3896     19.838      0.524      0.601     -28.514      49.293
+genero_Romance              20.6092      9.786      2.106      0.035       1.419      39.799
+genero_Terror               35.3167      9.543      3.701      0.000      16.603      54.030
+genero_Thriller             -8.9114      9.049     -0.985      0.325     -26.657       8.835
+==============================================================================
+Omnibus:                     1759.587   Durbin-Watson:                   1.664
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):            74673.567
+Skew:                           3.406   Prob(JB):                         0.00
+Kurtosis:                      30.664   Cond. No.                     2.30e+05
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 2.3e+05. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+===== COMPARAÇÃO DA INFERÊNCIA =====
+
+                          Coeficiente  EP_convencional  EP_robusto  p_convencional     p_robusto  Significativo_convencional  Significativo_robusto
+const                      -94.771348        28.396490   31.355224    8.597722e-04  2.536102e-03                        True                   True
+ano                         -5.671027         1.189968    1.290627    2.006117e-06  1.166132e-05                        True                   True
+orcamento_usd                2.498382         0.088090    0.193261   6.977659e-151  6.886570e-37                        True                   True
+duracao_min                  1.104244         0.223358    0.255922    8.244727e-07  1.669056e-05                        True                   True
+pop_pais                    -0.000006         0.000314    0.000293    9.853611e-01  9.843270e-01                       False                  False
+mes_sen                      9.009353         5.326581    5.278767    9.090429e-02  8.801736e-02                       False                  False
+mes_cos                     -0.180936         5.317221    5.755143    9.728577e-01  9.749223e-01                       False                  False
+elenco                       0.044371         0.011743    0.027889    1.619604e-04  1.117625e-01                        True                  False
+direcao                      0.069374         0.078659    0.220085    3.778929e-01  7.526277e-01                       False                  False
+genero_Animação             69.271600        13.291435   17.131425    2.046908e-07  5.448003e-05                        True                   True
+genero_Aventura             23.373614        11.334193   12.306239    3.930493e-02  5.765292e-02                        True                  False
+genero_Ação                 -3.103146         9.998560   10.135176    7.563174e-01  7.595000e-01                       False                  False
+genero_Cinema TV            11.982585        32.850561   14.155484    7.153256e-01  3.973680e-01                       False                  False
+genero_Comédia             -13.264202        10.159977    9.666016    1.918486e-01  1.701264e-01                       False                  False
+genero_Crime               -14.508851        12.175688    9.966510    2.335381e-01  1.456029e-01                       False                  False
+genero_Documentário         17.320920        40.837615   15.182653    6.715046e-01  2.540634e-01                       False                  False
+genero_Drama               -13.955820        10.462469    8.432030    1.823780e-01  9.804894e-02                       False                  False
+genero_Família              21.747916        14.839235   18.274274    1.429101e-01  2.341431e-01                       False                  False
+genero_Fantasia            -31.455636        11.591911   14.048135    6.708327e-03  2.524779e-02                        True                   True
+genero_Faroeste            -53.711857        36.652818   18.072392    1.429499e-01  2.990674e-03                       False                   True
+genero_Ficção científica   -11.113635        11.496332   12.813445    3.337956e-01  3.858503e-01                       False                  False
+genero_Guerra                5.809502        22.608443   15.934315    7.972327e-01  7.154524e-01                       False                  False
+genero_História            -39.673051        16.198915   10.786629    1.439889e-02  2.407758e-04                        True                   True
+genero_Mistério             -3.621247        13.564282   11.471150    7.895180e-01  7.522734e-01                       False                  False
+genero_Música               10.389559        22.786183   19.837902    6.484651e-01  6.005247e-01                       False                  False
+genero_Romance              20.609225        12.601007    9.785562    1.020840e-01  3.531103e-02                       False                   True
+genero_Terror               35.316682        13.036490    9.542647    6.800121e-03  2.201342e-04                        True                   True
+genero_Thriller             -8.911439        10.273272    9.049213    3.857969e-01  3.248438e-01                       False                  False
+
+===== TESTES F PARCIAIS ROBUSTOS =====
+
+                     F GL_numerador GL_denominador   p_valor Significativo
+Generos       3.746066         19.0         2180.0       0.0          True
+Sazonalidade  1.597242          2.0         2180.0  0.202691         False
